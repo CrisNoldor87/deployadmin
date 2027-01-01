@@ -410,11 +410,11 @@ async function seedInitialData(): Promise<void> {
     );
   }
 
-  // 5. Catálogo Comercial 1er Semestre 2027 (SOPA, GPV, FRACTAL + Asesorías)
+  // 5. Catálogo Comercial 1er Semestre 2027 (Restaurantes, GPV, FRACTAL + Asesorías)
   const flagshipCatalog = [
     {
-      slug: 'sopa-restaurantes',
-      name: 'SOPA · Sistema Integral para Restaurantes',
+      slug: 'restaurantes-erp',
+      name: 'Restaurantes · Sistema Integral ERP & POS',
       vertical: 'RESTAURANTE',
       tagline: 'ERP y POS gastronómico en tiempo real: mesas, comandas, KDS cocina/barra, escandallo y finanzas P&L.',
       description:
@@ -475,6 +475,9 @@ async function seedInitialData(): Promise<void> {
   ];
 
   await execute("DELETE FROM products WHERE slug IN ('edu-ra', 'opticas-3d')");
+  await execute(
+    "UPDATE products SET slug = 'restaurantes-erp', name = 'Restaurantes · Sistema Integral ERP & POS' WHERE slug = 'sopa-restaurantes'"
+  );
 
   for (const p of flagshipCatalog) {
     const existsProd = await queryOne<{ id: string }>(
