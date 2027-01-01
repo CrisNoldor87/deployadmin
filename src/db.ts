@@ -410,60 +410,78 @@ async function seedInitialData(): Promise<void> {
     );
   }
 
-  // 5. Catálogo de Productos Listos + Asesorías Académicas
-  const prodCount = await queryOne<{ total: number }>(
-    'SELECT COUNT(*) as total FROM products'
-  );
-  if (!prodCount || Number(prodCount.total) === 0) {
-    const seedProducts = [
-      {
-        slug: 'edu-ra',
-        name: 'Plataforma Educativa en Realidad Aumentada (WebXR)',
-        vertical: 'EDUCACION',
-        tagline: 'Laboratorios 3D y gamificación con RA directo en el navegador móvil sin instalar apps.',
-        description:
-          'Solución lista para colegios, institutos y universidades basada en nuestros referentes validados (RainClass, GIRA, Laboratorio 360). Incluye biblioteca 3D/RA, misiones gamificadas, evaluaciones y panel docente.',
-        setup_price: 500000,
-        recurring_price: 1600000,
-        billing_cycle: 'ANNUAL',
-        demo_url: 'https://rainclass.vercel.app/',
-        launch_window: 'Mediados de Enero 2027',
-        pitch_script:
-          'Sus estudiantes proyectan modelos 3D en Realidad Aumentada desde cualquier celular sin instalar aplicaciones ni comprar cascos VR, con tablero docente y seguimiento por misiones.',
-      },
-      {
-        slug: 'opticas-3d',
-        name: 'Glassescanner 3D · Servicio Inteligente para Ópticas',
-        vertical: 'OPTICA',
-        tagline: 'Escaneo facial con visión por computador, probador virtual 3D y recomendación fisonómica.',
-        description:
-          'Aplicación lista para ópticas que convierte visitas web y consultas de WhatsApp en ventas reales de monturas mediante escaneo facial en navegador, catálogo 3D con marca propia y panel administrativo.',
-        setup_price: 450000,
-        recurring_price: 180000,
-        billing_cycle: 'MONTHLY',
-        demo_url: 'https://grupoprismavision.vercel.app/',
-        launch_window: 'Mediados de Enero 2027',
-        pitch_script:
-          'El cliente escanea su rostro desde el celular en 10 segundos, recibe recomendación según su tipo de rostro y se prueba sus monturas en 3D antes de ir a la óptica o comprar por WhatsApp.',
-      },
-      {
-        slug: 'asesorias-academicas',
-        name: 'Asesorías Académicas y Tecnológicas Personalizadas',
-        vertical: 'ASESORIA',
-        tagline: 'Acompañamiento 1 a 1 en desarrollo de software, proyectos de grado, simuladores STEM y RA.',
-        description:
-          'Servicio personalizado para estudiantes universitarios, tesistas, docentes e investigadores en programación web/móvil, arquitectura de software, pensamiento sistémico, modelado 3D/RA y simuladores educativos.',
-        setup_price: 70000,
-        recurring_price: 240000,
-        billing_cycle: 'PACK_4_SESIONES',
-        demo_url: '#asesorias',
-        launch_window: 'Activo Enero 2027',
-        pitch_script:
-          'Sesiones prácticas 1 a 1 enfocadas en destrabar tu proyecto académico, tesis o desarrollo con experiencia real en 11 plataformas educativas e investigativas.',
-      },
-    ];
+  // 5. Catálogo Comercial 1er Semestre 2027 (SOPA, GPV, FRACTAL + Asesorías)
+  const flagshipCatalog = [
+    {
+      slug: 'sopa-restaurantes',
+      name: 'SOPA · Sistema Integral para Restaurantes',
+      vertical: 'RESTAURANTE',
+      tagline: 'ERP y POS gastronómico en tiempo real: mesas, comandas, KDS cocina/barra, escandallo y finanzas P&L.',
+      description:
+        'Más de 20 módulos sincronizados con WebSockets: mapa de salones, POS táctil, pantallas KDS, domicilios, inventario por áreas con costeo de recetas, caja por turnos, eventos BEO y SG-SST.',
+      setup_price: 600000,
+      recurring_price: 190000,
+      billing_cycle: 'MONTHLY',
+      demo_url: 'https://lasoupealoignon.vercel.app/',
+      launch_window: '1er Semestre 2027',
+      pitch_script:
+        'Controla salón, cocina KDS, domicilios, inventario con costeo de recetas y arqueo de caja en tiempo real desde cualquier pantalla.',
+    },
+    {
+      slug: 'opticas-gpv',
+      name: 'GPV · Escáner Facial IA & Probador 3D para Ópticas',
+      vertical: 'OPTICA',
+      tagline: 'Biometría facial de 478 puntos, motor experto ML (RF+SVM) y probador virtual 3D PBR sin almacenar fotos.',
+      description:
+        'Escaneo morfométrico en navegador (IPD, simetría, proporciones), recomendación inteligente montura-lente-rostro, probador 3D GLB en vivo o foto HD con cumplimiento Ley 1581 e informe PDF.',
+      setup_price: 500000,
+      recurring_price: 180000,
+      billing_cycle: 'MONTHLY',
+      demo_url: 'https://grupoprismavision.vercel.app/',
+      launch_window: '1er Semestre 2027',
+      pitch_script:
+        'Tus clientes escanean su rostro en 10 segundos, reciben recomendación fisonómica por IA y se prueban tus monturas en 3D real.',
+    },
+    {
+      slug: 'fractal-educacion',
+      name: 'Fractal · Ecosistema Educativo 2D + 3D + AR (K–11)',
+      vertical: 'EDUCACION',
+      tagline: '547 DBAs oficiales (1° a 11°), Laboratorios 3D PBR, Realidad Aumentada sobre 6 figuras físicas e IA LAARS.',
+      description:
+        'Cobertura curricular completa Primaria y Bachillerato con Guía Dual (2D estudiante + docente), 547 modelos 3D PBR, 2,515 micro-laboratorios AR (MindAR + OpenCV), asistente 3D por voz LAARS y analítica docente.',
+      setup_price: 700000,
+      recurring_price: 2200000,
+      billing_cycle: 'ANNUAL',
+      demo_url: 'https://fractal-edulabs.vercel.app/',
+      launch_window: '1er Semestre 2027',
+      pitch_script:
+        'Todo el currículo oficial de 1° a 11° (547 DBAs) vivo en 3D y Realidad Aumentada sobre figuras imprimibles, con asistente IA por voz y panel docente.',
+    },
+    {
+      slug: 'asesorias-academicas',
+      name: 'Asesoría Educativa Personalizada',
+      vertical: 'ASESORIA',
+      tagline: 'Mentoría práctica 1 a 1 en vivo para impulsar carreras educativas o proyectos comerciales.',
+      description:
+        'Acompañamiento técnico y estratégico personalizado para estudiantes (tesis, programación, arquitectura) y trabajadores/emprendedores (MVPs comerciales, automatización e IA).',
+      setup_price: 70000,
+      recurring_price: 240000,
+      billing_cycle: 'PACK_4_SESIONES',
+      demo_url: '#asesorias',
+      launch_window: 'Activo 2027',
+      pitch_script:
+        'Sesiones prácticas 1 a 1 trabajando directo sobre tu código o proyecto para destrabar entregas, sustentar o salir a vender.',
+    },
+  ];
 
-    for (const p of seedProducts) {
+  await execute("DELETE FROM products WHERE slug IN ('edu-ra', 'opticas-3d')");
+
+  for (const p of flagshipCatalog) {
+    const existsProd = await queryOne<{ id: string }>(
+      'SELECT id FROM products WHERE slug = $1',
+      [p.slug]
+    );
+    if (!existsProd) {
       await execute(
         `INSERT INTO products
          (id, slug, name, vertical, tagline, description, setup_price, recurring_price, billing_cycle, demo_url, launch_window, pitch_script, active, created_at)

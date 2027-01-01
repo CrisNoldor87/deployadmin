@@ -626,7 +626,7 @@ adminRouter.patch('/products/:id', async (req, res) => {
 const dealCreateSchema = z.object({
   client_name: z.string().trim().min(2),
   organization: z.string().trim().optional().default(''),
-  vertical: z.enum(['OPTICA', 'EDUCACION', 'MEDIDA', 'ASESORIA']),
+  vertical: z.enum(['RESTAURANTE', 'OPTICA', 'EDUCACION', 'MEDIDA', 'ASESORIA']),
   product_slug: z.string().optional().default(''),
   title: z.string().trim().min(2),
   stage: z.string().trim().min(2),
@@ -729,7 +729,9 @@ adminRouter.patch('/deals/:id', async (req, res) => {
   // Si pasa a GANADO por primera vez, registrar ingreso en Caja Deploy automáticamente
   if (existing.stage !== 'GANADO' && nextStage === 'GANADO' && nextValue > 0) {
     const revKind =
-      existing.vertical === 'OPTICA' || existing.vertical === 'EDUCACION'
+      existing.vertical === 'OPTICA' ||
+      existing.vertical === 'EDUCACION' ||
+      existing.vertical === 'RESTAURANTE'
         ? 'MRR'
         : existing.vertical === 'ASESORIA'
         ? 'ADVISORY'

@@ -116,7 +116,7 @@ const publicLeadSchema = z.object({
   email: z.string().trim().email(),
   phone: z.string().trim().optional().default(''),
   organization: z.string().trim().optional().default(''),
-  vertical: z.enum(['OPTICA', 'EDUCACION', 'MEDIDA', 'ASESORIA']).optional().default('MEDIDA'),
+  vertical: z.enum(['RESTAURANTE', 'OPTICA', 'EDUCACION', 'MEDIDA', 'ASESORIA']).optional().default('MEDIDA'),
   productSlug: z.string().trim().optional().default(''),
   service: z.string().trim().optional().default('Consulta Web'),
   message: z.string().trim().min(5),
@@ -137,9 +137,11 @@ publicRouter.post('/leads', async (req, res) => {
 
     const defaultExpected =
       d.vertical === 'EDUCACION'
-        ? 1600000
+        ? 1800000
+        : d.vertical === 'RESTAURANTE'
+        ? 1200000
         : d.vertical === 'OPTICA'
-        ? 630000
+        ? 850000
         : 1200000;
 
     await execute(
