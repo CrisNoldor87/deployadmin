@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: deployadmin
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: CORS_ORIGINS
+        value: https://deploydevs.vercel.app,http://localhost:5173
+      - key: ADMIN_EMAIL
+        value: crisaguirredev@gmail.com
